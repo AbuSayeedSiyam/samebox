@@ -57,7 +57,7 @@ chmod +x "$BIN_DIR/samebox"
 
 case ":$PATH:" in
   *":$BIN_DIR:"*) ;;
-  *) echo ">> NOTE: $BIN_DIR is not on your PATH. Add it:  export PATH=\"\$HOME/.local/bin:\"\$PATH\"" ;;
+  *) echo ">> NOTE: $BIN_DIR is not on your PATH. Add it:  export PATH=\"\$HOME/.local/bin:\$PATH\"" ;;
 esac
 
 echo ">> Installed samebox $VERSION to $BIN_DIR/samebox"
