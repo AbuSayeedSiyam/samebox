@@ -1,0 +1,10 @@
+samebox
+samebox.exe
+dist/
+release/
+*.out
+coverage.txt
+bench.txt
+samebox-snapshot.json
+samebox-report.html
+samebox-demo-report.html
