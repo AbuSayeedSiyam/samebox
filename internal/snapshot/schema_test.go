@@ -62,7 +62,7 @@ func TestParseValid(t *testing.T) {
 	s := validSnapshot()
 	data, err := s.Marshal()
 	if err != nil {
-		t.Fatal(err)
+		t.Fatalf("marshal: %v", err)
 	}
 	parsed, err := Parse(strings.NewReader(string(data)))
 	if err != nil {
