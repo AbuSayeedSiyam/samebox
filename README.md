@@ -10,8 +10,7 @@
 
 **Same machine. Different reality. Find out why.**
 
-[![Go Reference](https://pkg.go.dev/badge/github.com/AbuSayeedSiyam/samebox.svg)](https://pkg.go.dev/github.com/AbuSayeedSiyam/samebox)
-[![Go Report Card](https://goreportcard.com/badge/github.com/AbuSayeedSiyam/samebox)](https://goreportcard.com/report/github.com/AbuSayeedSiyam/samebox)
+[![CI](https://github.com/AbuSayeedSiyam/samebox/actions/workflows/ci.yml/badge.svg)](https://github.com/AbuSayeedSiyam/samebox/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 </div>
