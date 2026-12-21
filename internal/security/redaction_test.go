@@ -39,13 +39,13 @@ func TestIsSensitiveValue(t *testing.T) {
 		want  bool
 	}{
 		{"", false},
-		{"[REDACTED:aws_access_key]", true}, // AWS access key
-		{"[REDACTED:github_token]", true},   // GitHub PAT
-		{"[REDACTED:github_token]", false}, // too short after prefix
+		{"[REDACTED:aws_access_key]", true},                     // AWS access key
+		{"[REDACTED:github_token]", true},       // GitHub PAT
+		{"[REDACTED:github_token]", false},        // too short after prefix
 		{"sk-proj-1234567890abcdefghijklmnopqrstuv", true}, // OpenAI-style
-		{"[REDACTED:ssh_private_key]", true},                   // private key
-		{"[REDACTED:slack_token]", true},                      // Slack
-		{"/usr/local/bin:/usr/bin:/bin", false},               // a PATH value
+		{"[REDACTED:ssh_private_key]", true},          // private key
+		{"[REDACTED:slack_token]", true},                    // Slack
+		{"/usr/local/bin:/usr/bin:/bin", false},            // a PATH value
 		{"hello world", false},
 		{"en_US.UTF-8", false},
 		{"true", false},
@@ -185,9 +185,9 @@ func TestRedactEnvMap(t *testing.T) {
 		"MYSTERY_VAR=whatever",    // not allowlisted -> skipped
 		"DB_PASSWORD=supersecret", // sensitive name
 		"DEPLOY_TOKEN=[REDACTED:github_token]", // sensitive name
-		"SAFE_NAME=[REDACTED:aws_access_key]", // sensitive VALUE despite innocent name
-		"LANG=C.UTF-8",                           // duplicate: last wins
-		"BROKEN-ENTRY-NO-EQUALS",                 // not NAME=VALUE -> skipped
+		"SAFE_NAME=[REDACTED:aws_access_key]",                  // sensitive VALUE despite innocent name
+		"LANG=C.UTF-8",                                    // duplicate: last wins
+		"BROKEN-ENTRY-NO-EQUALS",                          // not NAME=VALUE -> skipped
 	}
 	safe, sensitive, skipped := RedactEnvMap(entries)
 
@@ -200,8 +200,8 @@ func TestRedactEnvMap(t *testing.T) {
 	if !reflect.DeepEqual(sensitive, wantSensitive) {
 		t.Errorf("sensitive = %v, want %v", sensitive, wantSensitive)
 	}
-	if skipped != 2 { // PATH (captured separately), MYSTERY_VAR, broken entry
-		t.Errorf("skipped = %d, want 2", skipped)
+	if skipped != 3 { // PATH (captured separately), MYSTERY_VAR, broken entry
+		t.Errorf("skipped = %d, want 3", skipped)
 	}
 	// The sensitive values must never appear anywhere in the results.
 	for _, s := range sensitive {
